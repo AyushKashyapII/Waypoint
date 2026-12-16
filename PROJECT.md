@@ -23,7 +23,7 @@ This is a learning and portfolio project, not a product. The goal is to:
   - solve one real, documented problem well;
   - prove the result with honest numbers that anyone can rerun.
 
-One-sentence pitch (numbers filled in only after Phase 6 measures them):
+One-sentence pitch (numbers filled in only after Phase 5 measures them):
   "I built a vector database from scratch in Go, with HNSW and a query planner
    that picks the right filtering strategy per query. On multi-tenant filtered
    search it returns full results at [X] ms p99, where default pgvector returns
@@ -85,11 +85,13 @@ IN SCOPE
   - Metadata columns: int, string, float. Filters with =, IN, <, <=, >, >=,
     AND, OR, NOT.
   - Filtering strategies: pre-filter, post-filter, in-traversal; a planner.
-  - Durability: write-ahead log, snapshots, crash recovery, deletes, compaction.
+  - Deletes via an in-memory tombstone bitmap (no compaction).
   - A benchmark harness and a fair comparison with pgvector.
 
 OUT OF SCOPE (state these in the README as deliberate choices)
   - Distribution, replication, sharding.
+  - Persistence and crash recovery (WAL, snapshots, compaction). All state is
+    in memory; a collection is rebuilt from the dataset on start.
   - SQL or any query language beyond a simple filter expression.
   - Quantization (PQ, binary) and GPU search. (Possible later extensions.)
   - Transactions across multiple operations.
@@ -99,12 +101,7 @@ OUT OF SCOPE (state these in the README as deliberate choices)
 
 
 ====================================================================
-4. (MISSING IN SOURCE BRIEF: TO BE FILLED IN)
-====================================================================
-
-
-====================================================================
-5. ARCHITECTURE OVERVIEW
+4. ARCHITECTURE OVERVIEW
 ====================================================================
 
 Request flow for a search:
@@ -121,11 +118,9 @@ Request flow for a search:
 Write flow:
 
   API insert/delete
-    -> append record to the WAL, fsync
-    -> apply to in-memory structures (vector store, metadata, bitmaps, HNSW)
+    -> apply to in-memory structures (vector store, metadata, bitmaps, HNSW;
+       deletes set a tombstone bit)
     -> acknowledge to the caller
-  Periodically: write a snapshot, then truncate the WAL.
-  On start: load latest snapshot, replay WAL records after it.
 
 Main components:
 
@@ -139,15 +134,13 @@ Main components:
   filter       : expression parser, AST, evaluator -> bitmap
   planner      : selectivity estimate and strategy choice
   executor     : pre-filter, post-filter, in-traversal implementations
-  wal          : write-ahead log (append, fsync, read, replay)
-  snapshot     : write/read full state to/from disk
   collection   : ties everything together; public library API
   server       : HTTP/gRPC layer
   bench        : dataset loaders, ground truth, runner, metrics, reports
 
 
 ====================================================================
-6. SUGGESTED REPOSITORY LAYOUT
+5. SUGGESTED REPOSITORY LAYOUT
 ====================================================================
 
   /cmd/server            main for the HTTP/gRPC server
@@ -162,8 +155,6 @@ Main components:
   /internal/filter
   /internal/planner
   /internal/executor
-  /internal/wal
-  /internal/snapshot
   /pkg/collection        public library API
   /bench                 benchmark configs, scripts, pgvector setup
   /results               saved benchmark outputs (CSV/JSON) with commit hashes
@@ -180,7 +171,7 @@ Ask before adding any other dependency.
 
 
 ====================================================================
-7. DATA MODEL AND PUBLIC API (LIBRARY)
+6. DATA MODEL AND PUBLIC API (LIBRARY)
 ====================================================================
 
 Collection config:
@@ -197,7 +188,7 @@ Row:
   - attributes (map of column -> value)
 
 Library API (shape, not final signatures):
-  Open(path, config) (*Collection, error)
+  New(config) (*Collection, error)
   (c) Insert(rows []Row) error
   (c) Delete(ids []uint64) error
   (c) Search(query []float32, k int, filter string, opts SearchOptions)
@@ -206,8 +197,6 @@ Library API (shape, not final signatures):
         - SearchInfo: strategy used, matching_count, selectivity,
           nodes visited, distance computations, time taken
         - SearchOptions: efSearch override, force strategy (for benchmarks)
-  (c) Snapshot() error
-  (c) Compact() error
   (c) Stats() Stats
   (c) Close() error
 
@@ -219,7 +208,7 @@ Filter expression syntax (simple, documented in README):
 
 
 ====================================================================
-8. DATASETS AND METRICS (DECIDE ON DAY ONE, NEVER CHANGE SILENTLY)
+7. DATASETS AND METRICS (DECIDE ON DAY ONE, NEVER CHANGE SILENTLY)
 ====================================================================
 
 DATASETS
@@ -262,7 +251,7 @@ Every results file records: commit hash, dataset, parameters, machine
 
 
 ====================================================================
-9. PHASES
+8. PHASES
 ====================================================================
 
 Each phase lists: Goal, Tasks, What you learn, Done when.
@@ -281,7 +270,7 @@ Tasks:
   [ ] An Index interface the runner can call (Insert, Search with optional
       filter bitmap or filter string).
   [ ] Runner: loads dataset, builds the index (timed), runs queries at a given
-      concurrency, computes every metric in section 8, writes CSV/JSON to
+      concurrency, computes every metric in section 7, writes CSV/JSON to
       results/ with metadata.
   [ ] A dummy index that returns random IDs, to test the harness end to end.
 
@@ -375,9 +364,11 @@ Step 3.1: metadata storage and indexes
   [ ] Range index for numeric columns (sorted (value, rowID) array or similar)
       that can produce a bitmap for <, <=, >, >=.
   [ ] Keep indexes updated on insert and delete.
+  [ ] Deletes: tombstone bitmap of deleted row IDs. Deleted rows stay in the
+      HNSW graph (still usable for traversal) but are never returned.
 
 Step 3.2: filter expressions
-  [ ] Lexer and parser for the syntax in section 7 -> AST.
+  [ ] Lexer and parser for the syntax in section 6 -> AST.
   [ ] Evaluator: leaf predicates -> bitmaps via indexes; AND -> intersection,
       OR -> union, NOT -> difference from the live-rows bitmap.
   [ ] Remove deleted rows (tombstones) from the result bitmap.
@@ -435,53 +426,18 @@ Done when:
 
 
 --------------------------------------------------------------------
-PHASE 4: PERSISTENCE AND CRASH RECOVERY (weeks 7-8)
---------------------------------------------------------------------
-Goal: acknowledged writes survive crashes.
-
-Tasks:
-  [ ] WAL format: length-prefixed records with a type (insert/delete), payload,
-      and a checksum (e.g. CRC32) per record.
-  [ ] Append + fsync before acknowledging a write. Support batched writes with
-      one fsync per batch (group commit); measure the cost of fsync.
-  [ ] Snapshot: write vectors, metadata, bitmap indexes and the HNSW graph to
-      files (write to temp files, fsync, then atomic rename). Record the WAL
-      position the snapshot covers. Then truncate/rotate the WAL.
-  [ ] Recovery on open: load the latest complete snapshot; replay WAL records
-      after its position; stop cleanly at a torn/corrupt final record
-      (checksum mismatch) without failing the whole recovery.
-  [ ] Deletes: tombstone bitmap; search skips tombstoned rows; compaction
-      rebuilds structures without them (HNSW: rebuild or repair neighbours,
-      decide and record in DECISIONS.md).
-  [ ] Optional: load the vector file with mmap for fast start-up.
-  [ ] Crash test: a separate process inserts/deletes continuously and records
-      every acknowledged operation; the test kills it with SIGKILL at random
-      times, reopens the database, and verifies every acknowledged operation
-      is present and nothing unacknowledged is half-applied. Run in a loop
-      hundreds of times.
-
-What you learn: durability, fsync and its cost, WAL design, atomic file
-replacement, recovery, why deletes are hard in graph indexes.
-
-Done when:
-  - The crash test passes hundreds of iterations with zero lost acknowledged
-    writes.
-  - Recovery time for 1M vectors is measured and recorded.
-
-
---------------------------------------------------------------------
-PHASE 5: SERVER API AND CONCURRENCY (weeks 8-9)
+PHASE 4: SERVER API AND CONCURRENCY (weeks 7-8)
 --------------------------------------------------------------------
 Goal: other programs can use the database under concurrent load.
 
 Tasks:
   [ ] HTTP (JSON) or gRPC API: create collection, insert (batched), delete,
-      search (vector, k, filter, options), stats, snapshot.
+      search (vector, k, filter, options), stats.
   [ ] Concurrency model: start with a read-write lock (many concurrent
       searches, exclusive writes); measure p99 under mixed load; improve only
       if measurements show contention (record the decision).
   [ ] Limits: max request size, per-request timeout, max concurrent searches.
-  [ ] Graceful shutdown (finish in-flight requests, flush WAL).
+  [ ] Graceful shutdown (finish in-flight requests).
   [ ] One-command start: a single binary and/or a Dockerfile.
   [ ] Load test: simultaneous inserts and filtered searches for 10 minutes.
 
@@ -494,7 +450,7 @@ Done when:
 
 
 --------------------------------------------------------------------
-PHASE 6: THE BENCHMARK AGAINST PGVECTOR (weeks 9-10)
+PHASE 5: THE BENCHMARK AGAINST PGVECTOR (weeks 8-9)
 --------------------------------------------------------------------
 Goal: answer honestly "how does this compare with pgvector on filtered search,
 and why?"
@@ -544,14 +500,14 @@ Done when:
 
 
 ====================================================================
-10. DELIVERABLES AT THE END
+9. DELIVERABLES AT THE END
 ====================================================================
 
   1. README.md
        - one-line pitch with the headline measured number;
        - the problem in a short example (the support-chatbot story);
        - architecture diagram (API -> filter tree -> bitmap -> planner ->
-         strategies -> HNSW/flat -> WAL/snapshots);
+         strategies -> HNSW/flat);
        - results table and charts;
        - how to run it in one command, and how to rerun the benchmark;
        - "Limits" section (single node, no SQL, where pgvector is better).
@@ -568,23 +524,22 @@ Done when:
 
 
 ====================================================================
-11. TIMELINE (about 1-2 hours on most days)
+10. TIMELINE (about 1-2 hours on most days)
 ====================================================================
 
   Week 1      Phase 0 (harness), start Phase 1
   Weeks 1-2   Phase 1 (brute force)
   Weeks 2-4   Phase 2 (HNSW)                 -> optional short post
   Weeks 4-7   Phase 3 (filtered search)      -> post with the selectivity chart
-  Weeks 7-8   Phase 4 (persistence)
-  Weeks 8-9   Phase 5 (server)
-  Weeks 9-10  Phase 6 (benchmark)            -> final write-up and demo
+  Weeks 7-8   Phase 4 (server)
+  Weeks 8-9   Phase 5 (benchmark)            -> final write-up and demo
 
 If a phase runs more than 2 weeks over its estimate, cut scope rather than
 stall. A finished, honest project beats a perfect unfinished one.
 
 
 ====================================================================
-12. READING LIST BY PHASE
+11. READING LIST BY PHASE
 ====================================================================
 
   Phase 0  ANN-benchmarks project (how vector indexes are evaluated)
@@ -595,14 +550,12 @@ stall. A finished, honest project beats a perfect unfinished one.
            pgvector documentation on iterative index scans;
            Qdrant's articles on filterable HNSW and its query planner;
            the owner's own notes on the Milvus filter/expression engine
-  Phase 4  "Designing Data-Intensive Applications", chapter 3
-           (storage and retrieval); material on fsync and atomic renames
-  Phase 5  Go concurrency patterns (worker pools, context cancellation)
-  Phase 6  pgvector source for its HNSW scan; pgvector tuning documentation
+  Phase 4  Go concurrency patterns (worker pools, context cancellation)
+  Phase 5  pgvector source for its HNSW scan; pgvector tuning documentation
 
 
 ====================================================================
-13. GLOSSARY
+12. GLOSSARY
 ====================================================================
 
   ANN            Approximate nearest neighbour search.
@@ -616,6 +569,6 @@ stall. A finished, honest project beats a perfect unfinished one.
   M              Max neighbours per node per layer in HNSW.
   efConstruction Candidate list size while building HNSW.
   efSearch       Candidate list size while searching HNSW.
-  WAL            Write-ahead log: changes are logged durably before applying.
-  Tombstone      A marker that a row is deleted, before compaction removes it.
+  Tombstone      A marker that a row is deleted; the row stays in memory but
+                 search never returns it.
   Full-result    A query that returned all k requested results.
