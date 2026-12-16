@@ -47,3 +47,37 @@ Prediction (to check in Phase 5):
   Because tenants are independent of vector position, default pgvector
   (ef_search = 40) should return about 40 x (tenant share) matching rows, so it
   should fail to return 10 results for nearly every tenant except the largest.
+
+## 2026-12-16: Benchmark Index interface and metric definitions
+
+Decision (interface):
+  bench.Index.Search takes the filter as an expression string
+  (e.g. "tenant_id = 42"), and each system evaluates it itself. Row IDs are
+  positions in the base vector file, the same IDs as the ground truth.
+
+Alternatives (interface):
+  - Pass a precomputed bitmap of matching rows: would hide the cost of
+    filter evaluation from our latency numbers, and pgvector cannot use it
+    (it evaluates its own WHERE clause), so the comparison would be unfair.
+  - Pass both: more surface area with no current user.
+
+Decision (metrics), per query, k = 10:
+  - A returned ID is VALID if it is a real row, matches the query's filter,
+    and was not already returned for this query. Only the first k IDs count.
+  - A valid ID is a HIT if its distance is no greater than the true k-th
+    neighbour's distance (so an exact tie with the k-th neighbour is not a
+    miss; SIFT vectors are integer-valued, so exact ties do occur).
+  - recall@k = hits / min(k, number of rows matching the filter).
+  - FULL RESULT = at least min(k, matching rows) valid IDs returned. A tenant
+    with 5 rows that gets all 5 back is a full result.
+  - Invalid IDs are counted and reported separately; they indicate a bug.
+  - Latency is measured around each Search call; p50/p95/p99 use the
+    nearest-rank method. QPS = queries / wall time at the recorded
+    concurrency (it includes the small cost of scoring each answer).
+  - Multi-tenant results are reported per size bucket as well as overall.
+
+Why:
+  The brief defines recall as "fraction of the true 10 returned" but does not
+  say what happens with ties or with filters matching fewer than k rows.
+  Dividing by k would make a perfect answer for a 5-row tenant score 0.5, and
+  counting by ID only would penalise a correct row at a tied distance.

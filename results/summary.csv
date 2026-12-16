@@ -1,0 +1,5 @@
+date,commit,dirty,workload,index,index_params,k,concurrency,bucket,queries,recall,full_result_rate,invalid_results,errors,p50_ms,p95_ms,p99_ms,qps,build_s,rss_after_build_mb,json_file
+2026-12-16T23:15:19+05:30,6bd32026b08e28aa37d6f6263915b4a9926b2e4c,true,multitenant,dummy,{},10,8,all,10000,0.0000,0.0000,98349,0,0.0005,0.0010,0.0019,1170314.7327,0.0000,1146.1641,20261216-231519_multitenant_dummy_6bd32026.json
+2026-12-16T23:15:19+05:30,6bd32026b08e28aa37d6f6263915b4a9926b2e4c,true,multitenant,dummy,{},10,8,large,3333,0.0000,0.0000,31768,0,0.0004,0.0010,0.0018,,0.0000,1146.1641,20261216-231519_multitenant_dummy_6bd32026.json
+2026-12-16T23:15:19+05:30,6bd32026b08e28aa37d6f6263915b4a9926b2e4c,true,multitenant,dummy,{},10,8,medium,3333,0.0000,0.0000,33243,0,0.0005,0.0010,0.0023,,0.0000,1146.1641,20261216-231519_multitenant_dummy_6bd32026.json
+2026-12-16T23:15:19+05:30,6bd32026b08e28aa37d6f6263915b4a9926b2e4c,true,multitenant,dummy,{},10,8,small,3334,0.0000,0.0000,33338,0,0.0005,0.0010,0.0020,,0.0000,1146.1641,20261216-231519_multitenant_dummy_6bd32026.json
