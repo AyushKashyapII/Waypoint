@@ -1,10 +1,10 @@
-// Package dataset reads benchmark datasets from disk.
+// Package dataset reads benchmark datasets from disk and generates the
+// synthetic multi-tenant dataset.
 //
-// TODO (Phase 0):
-//   - Read .fvecs files (each record: int32 dimension, then that many float32).
-//   - Read .ivecs files (same layout, int32 values; used for ground truth).
-//   - Read and write the synthetic multi-tenant dataset produced by cmd/gendata.
+//   - vecs.go, fvecs.go, ivecs.go: readers for .fvecs (float32) and .ivecs
+//     (int32) files, as used by SIFT1M.
+//   - multitenant.go: tenant/category/price labels for base vectors and a
+//     tenant per query vector (see cmd/gendata and DECISIONS.md).
 //
-// Before writing the reader: work out the expected size of sift_base.fvecs
-// from the layout above and compare it with the real file.
+// TODO (Phase 0): loaders for attributes.csv and queries.csv, for the runner.
 package dataset
