@@ -1,0 +1,9 @@
+# Datasets are large: download or generate them, never commit them.
+/data/
+
+# Build output
+/bin/
+
+# Profiles
+*.prof
+*.pprof
