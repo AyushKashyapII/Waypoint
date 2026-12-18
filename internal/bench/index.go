@@ -1,6 +1,6 @@
 package bench
 
-import "github.com/L1ric/waypoint/internal/dataset"
+import "github.com/AyushKashyapII/Waypoint/internal/dataset"
 
 // Index is what the runner benchmarks. Every system under test (dummy, flat,
 // HNSW, the full collection, pgvector) gets an adapter that satisfies it.

@@ -3,7 +3,7 @@ package bench
 import (
 	"math/rand/v2"
 
-	"github.com/L1ric/waypoint/internal/dataset"
+	"github.com/AyushKashyapII/Waypoint/internal/dataset"
 )
 
 // DummyIndex returns k random distinct row IDs and ignores the query and the

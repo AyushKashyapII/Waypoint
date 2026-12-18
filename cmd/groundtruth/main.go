@@ -18,8 +18,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/L1ric/waypoint/internal/bench"
-	"github.com/L1ric/waypoint/internal/dataset"
+	"github.com/AyushKashyapII/Waypoint/internal/bench"
+	"github.com/AyushKashyapII/Waypoint/internal/dataset"
 )
 
 func main() {

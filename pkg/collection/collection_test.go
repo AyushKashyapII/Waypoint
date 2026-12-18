@@ -7,7 +7,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/L1ric/waypoint/internal/distance"
+	"github.com/AyushKashyapII/Waypoint/internal/distance"
 )
 
 const dim = 16

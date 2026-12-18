@@ -1,6 +1,6 @@
 package hnsw
 
-import "github.com/L1ric/waypoint/internal/topk"
+import "github.com/AyushKashyapII/Waypoint/internal/topk"
 
 // SearchFiltered returns the k nearest nodes to q among those f contains,
 // using ACORN-1-style traversal (Patel et al., "ACORN: Performant and

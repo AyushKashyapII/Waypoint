@@ -1,6 +1,6 @@
 package hnsw
 
-import "github.com/L1ric/waypoint/internal/topk"
+import "github.com/AyushKashyapII/Waypoint/internal/topk"
 
 // Filter reports whether a row may appear in results.
 type Filter interface {

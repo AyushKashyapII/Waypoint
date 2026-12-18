@@ -9,16 +9,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/L1ric/waypoint/internal/bench"
-	"github.com/L1ric/waypoint/internal/dataset"
-	"github.com/L1ric/waypoint/internal/distance"
-	wfilter "github.com/L1ric/waypoint/internal/filter"
-	"github.com/L1ric/waypoint/internal/flat"
-	"github.com/L1ric/waypoint/internal/hnsw"
-	"github.com/L1ric/waypoint/internal/planner"
-	"github.com/L1ric/waypoint/internal/topk"
-	"github.com/L1ric/waypoint/internal/vectorstore"
-	"github.com/L1ric/waypoint/pkg/collection"
+	"github.com/AyushKashyapII/Waypoint/internal/bench"
+	"github.com/AyushKashyapII/Waypoint/internal/dataset"
+	"github.com/AyushKashyapII/Waypoint/internal/distance"
+	wfilter "github.com/AyushKashyapII/Waypoint/internal/filter"
+	"github.com/AyushKashyapII/Waypoint/internal/flat"
+	"github.com/AyushKashyapII/Waypoint/internal/hnsw"
+	"github.com/AyushKashyapII/Waypoint/internal/planner"
+	"github.com/AyushKashyapII/Waypoint/internal/topk"
+	"github.com/AyushKashyapII/Waypoint/internal/vectorstore"
+	"github.com/AyushKashyapII/Waypoint/pkg/collection"
 )
 
 // flatIndex is the Phase 1 baseline: exact brute force over every row.

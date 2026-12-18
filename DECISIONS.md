@@ -306,3 +306,20 @@ Decision after measuring: keep the RWMutex. The lock was not the
 bottleneck; the copying was. Next steps if writes matter more: allocate
 vectors in fixed-size chunks so growth never copies, and insert into the
 graph in small chunks, releasing the lock between them.
+
+## 2026-12-19: Duplicate edges in the parallel HNSW build (fix)
+
+Found by TestInvariants failing in ~15% of runs (6 of 40): when two nodes
+are inserted at the same time and each finds the other, the second one's
+link() appended an edge the first had already added. link() now skips a
+neighbour that is already listed (setOwnNeighbors already did). 200/200
+runs pass after the fix; recall unchanged (ACORN test at 1/30 selectivity:
+median 0.912 with and without the fix over 60 builds).
+
+Effect on published numbers: the cached SIFT1M graph used by every
+benchmark (built before the fix) holds 1 duplicate edge out of 17,860,958.
+Negligible; results were not rerun.
+
+Also: TestSearchFilteredACORN now builds with one worker so its graph is the
+same every run; its 0.9 threshold was within the build-to-build spread
+(0.88-0.93).

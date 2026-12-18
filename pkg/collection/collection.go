@@ -24,14 +24,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/L1ric/waypoint/internal/distance"
-	"github.com/L1ric/waypoint/internal/executor"
-	"github.com/L1ric/waypoint/internal/filter"
-	"github.com/L1ric/waypoint/internal/hnsw"
-	"github.com/L1ric/waypoint/internal/metadata"
-	"github.com/L1ric/waypoint/internal/planner"
-	"github.com/L1ric/waypoint/internal/topk"
-	"github.com/L1ric/waypoint/internal/vectorstore"
+	"github.com/AyushKashyapII/Waypoint/internal/distance"
+	"github.com/AyushKashyapII/Waypoint/internal/executor"
+	"github.com/AyushKashyapII/Waypoint/internal/filter"
+	"github.com/AyushKashyapII/Waypoint/internal/hnsw"
+	"github.com/AyushKashyapII/Waypoint/internal/metadata"
+	"github.com/AyushKashyapII/Waypoint/internal/planner"
+	"github.com/AyushKashyapII/Waypoint/internal/topk"
+	"github.com/AyushKashyapII/Waypoint/internal/vectorstore"
 	"github.com/RoaringBitmap/roaring/v2"
 )
 

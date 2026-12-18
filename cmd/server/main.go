@@ -26,9 +26,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/L1ric/waypoint/internal/dataset"
-	"github.com/L1ric/waypoint/internal/server"
-	"github.com/L1ric/waypoint/pkg/collection"
+	"github.com/AyushKashyapII/Waypoint/internal/dataset"
+	"github.com/AyushKashyapII/Waypoint/internal/server"
+	"github.com/AyushKashyapII/Waypoint/pkg/collection"
 )
 
 func main() {

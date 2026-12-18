@@ -27,7 +27,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/L1ric/waypoint/pkg/collection"
+	"github.com/AyushKashyapII/Waypoint/pkg/collection"
 )
 
 // Options configures a Server.

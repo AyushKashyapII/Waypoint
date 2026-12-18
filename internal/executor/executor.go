@@ -4,11 +4,11 @@ package executor
 import (
 	"math"
 
-	"github.com/L1ric/waypoint/internal/distance"
-	"github.com/L1ric/waypoint/internal/flat"
-	"github.com/L1ric/waypoint/internal/hnsw"
-	"github.com/L1ric/waypoint/internal/topk"
-	"github.com/L1ric/waypoint/internal/vectorstore"
+	"github.com/AyushKashyapII/Waypoint/internal/distance"
+	"github.com/AyushKashyapII/Waypoint/internal/flat"
+	"github.com/AyushKashyapII/Waypoint/internal/hnsw"
+	"github.com/AyushKashyapII/Waypoint/internal/topk"
+	"github.com/AyushKashyapII/Waypoint/internal/vectorstore"
 	"github.com/RoaringBitmap/roaring/v2"
 )
 

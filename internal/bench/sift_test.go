@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/L1ric/waypoint/internal/dataset"
+	"github.com/AyushKashyapII/Waypoint/internal/dataset"
 )
 
 // TestGroundTruthAgainstSIFT runs GroundTruth without a filter (every row is

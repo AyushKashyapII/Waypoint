@@ -27,7 +27,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/L1ric/waypoint/internal/dataset"
+	"github.com/AyushKashyapII/Waypoint/internal/dataset"
 )
 
 type stats struct {

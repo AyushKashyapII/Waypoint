@@ -1,4 +1,4 @@
-module github.com/L1ric/waypoint
+module github.com/AyushKashyapII/Waypoint
 
 go 1.26.5
 

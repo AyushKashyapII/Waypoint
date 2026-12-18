@@ -6,8 +6,8 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/L1ric/waypoint/internal/distance"
-	"github.com/L1ric/waypoint/internal/topk"
+	"github.com/AyushKashyapII/Waypoint/internal/distance"
+	"github.com/AyushKashyapII/Waypoint/internal/topk"
 	"github.com/RoaringBitmap/roaring/v2"
 )
 

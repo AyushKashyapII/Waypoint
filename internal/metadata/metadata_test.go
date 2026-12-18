@@ -5,7 +5,7 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"github.com/L1ric/waypoint/internal/filter"
+	"github.com/AyushKashyapII/Waypoint/internal/filter"
 	"github.com/RoaringBitmap/roaring/v2"
 )
 

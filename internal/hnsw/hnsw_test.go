@@ -5,9 +5,9 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"github.com/L1ric/waypoint/internal/distance"
-	"github.com/L1ric/waypoint/internal/flat"
-	"github.com/L1ric/waypoint/internal/vectorstore"
+	"github.com/AyushKashyapII/Waypoint/internal/distance"
+	"github.com/AyushKashyapII/Waypoint/internal/flat"
+	"github.com/AyushKashyapII/Waypoint/internal/vectorstore"
 	"github.com/RoaringBitmap/roaring/v2"
 )
 
@@ -168,7 +168,10 @@ func TestWriteReadRoundTrip(t *testing.T) {
 }
 
 func TestSearchFilteredACORN(t *testing.T) {
-	g, s := buildRandom(t, 5000, 16, 8)
+	// One worker: a parallel build gives a slightly different graph each run
+	// (recall at 1/30 ranged 0.88-0.93 over 60 builds), which made a fixed
+	// threshold flaky. Parallel builds are checked by TestInvariants.
+	g, s := buildRandom(t, 5000, 16, 1)
 	fs := &flat.Searcher{Data: s.Data(), Dim: s.Dim(), Dist: distance.L2Sq}
 	rng := rand.New(rand.NewPCG(13, 13))
 	for _, every := range []int{2, 10, 30} { // 50%, 10%, ~3% selectivity

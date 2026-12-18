@@ -18,9 +18,9 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/L1ric/waypoint/internal/distance"
-	"github.com/L1ric/waypoint/internal/topk"
-	"github.com/L1ric/waypoint/internal/vectorstore"
+	"github.com/AyushKashyapII/Waypoint/internal/distance"
+	"github.com/AyushKashyapII/Waypoint/internal/topk"
+	"github.com/AyushKashyapII/Waypoint/internal/vectorstore"
 )
 
 // Config holds the build parameters.
@@ -250,6 +250,11 @@ func (g *Graph) link(node, newNode uint32, d float32, layer int) {
 	defer g.locks[node].Unlock()
 
 	ns := g.neighbors(node, layer)
+	// In a parallel build node may be inserted at the same time as newNode,
+	// find it in its own search and list it already: don't add it twice.
+	if slices.Contains(ns, newNode) {
+		return
+	}
 	limit := g.maxNeighbors(layer)
 	if len(ns) < limit {
 		if layer == 0 {

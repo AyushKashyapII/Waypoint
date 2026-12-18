@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/L1ric/waypoint/internal/dataset"
+	"github.com/AyushKashyapII/Waypoint/internal/dataset"
 )
 
 // Workload is a fixed set of queries with their filters and exact answers.

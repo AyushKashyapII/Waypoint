@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/L1ric/waypoint/internal/bitmapindex"
-	"github.com/L1ric/waypoint/internal/filter"
+	"github.com/AyushKashyapII/Waypoint/internal/bitmapindex"
+	"github.com/AyushKashyapII/Waypoint/internal/filter"
 	"github.com/RoaringBitmap/roaring/v2"
 )
 

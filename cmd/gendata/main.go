@@ -13,7 +13,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/L1ric/waypoint/internal/dataset"
+	"github.com/AyushKashyapII/Waypoint/internal/dataset"
 )
 
 func main() {

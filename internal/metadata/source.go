@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/L1ric/waypoint/internal/filter"
+	"github.com/AyushKashyapII/Waypoint/internal/filter"
 	"github.com/RoaringBitmap/roaring/v2"
 )
 
