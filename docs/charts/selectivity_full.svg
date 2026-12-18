@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Queries returning all 10 results (SIFT1M, concurrency 1)">
+<rect width="860" height="520" fill="#ffffff"/>
+<text x="78" y="30" font-size="16" font-weight="600" fill="#191919">Queries returning all 10 results (SIFT1M, concurrency 1)</text>
+<line x1="78" x2="630.0" y1="456.0" y2="456.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="70" y="456.0" font-size="12" fill="#666666" text-anchor="end" dominant-baseline="middle">0</text>
+<line x1="78" x2="630.0" y1="376.0" y2="376.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="70" y="376.0" font-size="12" fill="#666666" text-anchor="end" dominant-baseline="middle">0.2</text>
+<line x1="78" x2="630.0" y1="296.0" y2="296.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="70" y="296.0" font-size="12" fill="#666666" text-anchor="end" dominant-baseline="middle">0.4</text>
+<line x1="78" x2="630.0" y1="216.0" y2="216.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="70" y="216.0" font-size="12" fill="#666666" text-anchor="end" dominant-baseline="middle">0.6</text>
+<line x1="78" x2="630.0" y1="136.0" y2="136.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="70" y="136.0" font-size="12" fill="#666666" text-anchor="end" dominant-baseline="middle">0.8</text>
+<line x1="78" x2="630.0" y1="56.0" y2="56.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="70" y="56.0" font-size="12" fill="#666666" text-anchor="end" dominant-baseline="middle">1</text>
+<line x1="78.0" x2="78.0" y1="56" y2="456.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="78.0" y="474.0" font-size="12" fill="#666666" text-anchor="middle">0.01%</text>
+<line x1="216.0" x2="216.0" y1="56" y2="456.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="216.0" y="474.0" font-size="12" fill="#666666" text-anchor="middle">0.1%</text>
+<line x1="354.0" x2="354.0" y1="56" y2="456.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="354.0" y="474.0" font-size="12" fill="#666666" text-anchor="middle">1%</text>
+<line x1="492.0" x2="492.0" y1="56" y2="456.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="492.0" y="474.0" font-size="12" fill="#666666" text-anchor="middle">10%</text>
+<line x1="630.0" x2="630.0" y1="56" y2="456.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="630.0" y="474.0" font-size="12" fill="#666666" text-anchor="middle">100%</text>
+<line x1="78" x2="630.0" y1="456.0" y2="456.0" stroke="#666666" stroke-width="1"/>
+<text x="354.0" y="504" font-size="12" fill="#666666" text-anchor="middle">filter selectivity (% of rows matching, log scale)</text>
+<text transform="translate(20 256.0) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">full-result rate</text>
+<path d="M78.0 456.0 L216.0 56.4 L312.5 56.0 L354.0 56.0 L395.5 56.0 L450.5 56.0 L492.0 56.0 L546.9 56.0 L588.5 56.0" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="78.0" cy="456.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<circle cx="216.0" cy="56.4" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<circle cx="312.5" cy="56.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<circle cx="354.0" cy="56.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<circle cx="395.5" cy="56.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<circle cx="450.5" cy="56.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<circle cx="492.0" cy="56.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<circle cx="546.9" cy="56.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<circle cx="588.5" cy="56.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<path d="M78.0 456.0 L216.0 56.4 L312.5 56.0 L354.0 56.0 L395.5 56.0 L450.5 56.0 L492.0 56.0 L546.9 56.0 L588.5 56.0" fill="none" stroke="#008a17" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="78.0" cy="456.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="216.0" cy="56.4" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="312.5" cy="56.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="354.0" cy="56.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="395.5" cy="56.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="450.5" cy="56.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="492.0" cy="56.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="546.9" cy="56.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<circle cx="588.5" cy="56.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<path d="M78.0 456.0 L216.0 456.0 L312.5 456.0 L354.0 456.0 L395.5 456.0 L450.5 456.0 L492.0 453.2 L546.9 223.2 L588.5 56.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="78.0" cy="456.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="216.0" cy="456.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="312.5" cy="456.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="354.0" cy="456.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="395.5" cy="456.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="450.5" cy="456.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="492.0" cy="453.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="546.9" cy="223.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="588.5" cy="56.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M78.0 56.0 L216.0 56.0 L312.5 56.0 L354.0 56.0 L395.5 56.0 L450.5 56.0 L492.0 56.0 L546.9 56.0 L588.5 56.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="78.0" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="216.0" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="312.5" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="354.0" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="395.5" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="450.5" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="492.0" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="546.9" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="588.5" cy="56.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="650" x2="674" y1="64" y2="64" stroke="#257de0" stroke-width="2"/>
+<circle cx="662" cy="64" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="682" y="64" font-size="12" fill="#191919" dominant-baseline="middle">Waypoint (planner)</text>
+<line x1="650" x2="674" y1="88" y2="88" stroke="#f47230" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="662" cy="88" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="682" y="88" font-size="12" fill="#191919" dominant-baseline="middle">pgvector default</text>
+<line x1="650" x2="674" y1="112" y2="112" stroke="#008a17" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="662" cy="112" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/>
+<text x="682" y="112" font-size="12" fill="#191919" dominant-baseline="middle">pgvector relaxed</text>
+<line x1="650" x2="674" y1="136" y2="136" stroke="#6a4ce2" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="662" cy="136" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/>
+<text x="682" y="136" font-size="12" fill="#191919" dominant-baseline="middle">pgvector strict</text>
+</svg>

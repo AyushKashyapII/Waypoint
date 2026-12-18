@@ -1,0 +1,28 @@
+{
+  "cores": 8,
+  "date": "2026-12-17T17:57:23+05:30",
+  "duration_s": 600.034742516,
+  "go_version": "go1.26.5",
+  "insert": {
+    "requests": 5348,
+    "errors": 0,
+    "per_second": 8.9128172438405,
+    "p50_ms": 97.473,
+    "p95_ms": 202.33,
+    "p99_ms": 246.842,
+    "max_ms": 483.883
+  },
+  "insert_batch": 50,
+  "insert_rate": 500,
+  "rows_inserted": 267400,
+  "search": {
+    "requests": 106379,
+    "errors": 0,
+    "per_second": 177.28806761079068,
+    "p50_ms": 7.028,
+    "p95_ms": 130.391,
+    "p99_ms": 223.053,
+    "max_ms": 727.613
+  },
+  "searchers": 8
+}

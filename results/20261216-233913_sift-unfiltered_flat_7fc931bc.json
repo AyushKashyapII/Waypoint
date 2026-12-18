@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-16T23:39:13+05:30",
+  "commit": "7fc931bcce9072cdf412dc0ce9af45b8b6e5a85d",
+  "dirty": true,
+  "go_version": "go1.26.5",
+  "machine": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "cores": 8,
+    "ram_bytes": 16498106368,
+    "os": "linux",
+    "arch": "amd64"
+  },
+  "workload": "sift-unfiltered",
+  "index": "flat",
+  "index_params": {
+    "metric": "l2"
+  },
+  "k": 10,
+  "base_rows": 1000000,
+  "dim": 128,
+  "concurrency": 8,
+  "warmup": 100,
+  "build_seconds": 0.381872862,
+  "rss_before_build_bytes": 1049387008,
+  "rss_after_build_bytes": 1133101056,
+  "overall": {
+    "queries": 10000,
+    "recall": 1,
+    "full_result_rate": 1,
+    "invalid_results": 0,
+    "errors": 0,
+    "mean_ms": 177.2627032527007,
+    "p50_ms": 159.042211,
+    "p95_ms": 298.011953,
+    "p99_ms": 376.726502,
+    "qps": 45.09979098694985
+  }
+}
