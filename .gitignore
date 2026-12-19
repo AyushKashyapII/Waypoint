@@ -3,7 +3,7 @@
 
 # Build output
 /bin/
-
+DECISIONS.md
 # Profiles
 *.prof
 *.pprof
