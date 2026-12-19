@@ -73,7 +73,7 @@ func L2Sq(a, b []float32) float32 {
 	var s0, s1, s2, s3 float32
 	i := 0
 	for ; i+4 <= len(a); i += 4 {
-		a4, b4 := a[i:i+4:i+4], b[i:i+4:i+4] // lets the compiler drop bounds checks
+		a4, b4 := a[i:i+4:i+4], b[i:i+4:i+4]
 		d0, d1, d2, d3 := a4[0]-b4[0], a4[1]-b4[1], a4[2]-b4[2], a4[3]-b4[3]
 		s0 += d0 * d0
 		s1 += d1 * d1
@@ -87,7 +87,6 @@ func L2Sq(a, b []float32) float32 {
 	return (s0 + s1) + (s2 + s3)
 }
 
-// Dot returns the inner product.
 func Dot(a, b []float32) float32 {
 	b = b[:len(a)]
 	var s0, s1, s2, s3 float32
@@ -105,14 +104,10 @@ func Dot(a, b []float32) float32 {
 	return (s0 + s1) + (s2 + s3)
 }
 
-// NegDot is the inner-product distance: larger inner product, smaller distance.
 func NegDot(a, b []float32) float32 { return -Dot(a, b) }
 
-// CosineDist is 1 - cos(a, b) for unit-length a and b.
 func CosineDist(a, b []float32) float32 { return 1 - Dot(a, b) }
 
-// Normalize scales v to unit length in place. It returns false (and leaves v
-// unchanged) if v is all zeros.
 func Normalize(v []float32) bool {
 	var sum float64
 	for _, x := range v {

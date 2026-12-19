@@ -85,3 +85,22 @@ func BenchmarkL2Sq128(b *testing.B) {
 		L2Sq(x, y)
 	}
 }
+
+// L2SqSimple is the straightforward one-accumulator version, used to compare
+// against the unrolled implementation in benchmarks.
+func L2SqSimple(a, b []float32) float32 {
+	var sum float32
+	for i := 0; i < len(a); i++ {
+		d := a[i] - b[i]
+		sum += d * d
+	}
+	return sum
+}
+
+func BenchmarkL2SqSimple128(b *testing.B) {
+	rng := rand.New(rand.NewPCG(1, 1))
+	x, y := randVec(rng, 128), randVec(rng, 128)
+	for b.Loop() {
+		L2SqSimple(x, y)
+	}
+}

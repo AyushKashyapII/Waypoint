@@ -175,6 +175,11 @@ Other endpoints: `GET /collections`, `GET /collections/{name}` (stats),
 `GET /healthz`. Search accepts `"ef_search"` and `"strategy"`
 (`auto` | `pre` | `post` | `in`) and reports the strategy used.
 
+**Returned `distance` values** are ranking scores (smaller = closer), not always the
+textbook distance: `l2` returns the *squared* distance (take the square root for the real one),
+`ip` returns the *negative* inner product, and `cosine` returns 1 − cosine similarity.
+So a radius check like "within L2 distance 5" must compare against 25.
+
 **Filter syntax:** comparisons `= != < <= > >=`, `IN (...)`, `AND`, `OR`,
 `NOT`, parentheses. Strings in double quotes.
 `price < 50 AND NOT category = "archived"`.
