@@ -23,18 +23,15 @@ import (
 	"github.com/AyushKashyapII/Waypoint/internal/vectorstore"
 )
 
-// Config holds the build parameters.
 type Config struct {
-	M              int    // max neighbours per node on layers >= 1 (2*M on layer 0)
-	EfConstruction int    // candidate list size while inserting
-	Seed           uint64 // level generator seed
+	M              int  
+	EfConstruction int   
+	Seed           uint64 
 }
 
-// DefaultConfig matches pgvector's defaults (m = 16, ef_construction = 64),
-// so both systems are built with the same parameters.
 func DefaultConfig() Config { return Config{M: 16, EfConstruction: 64, Seed: 1} }
 
-// Graph is an HNSW index over the rows of a store.
+// Graph is an HNSW index over the rows of a store
 type Graph struct {
 	cfg   Config
 	m0    int     // max neighbours on layer 0
@@ -57,16 +54,15 @@ type Graph struct {
 	rngMu sync.Mutex
 	rng   *rand.Rand
 
-	pool sync.Pool // *searchCtx
+	pool sync.Pool 
 }
 
-// New returns an empty graph over store's rows.
 func New(cfg Config, store *vectorstore.Store, dist distance.Func) *Graph {
 	if cfg.M < 2 {
 		cfg.M = 2
 	}
 	if cfg.M > 127 {
-		cfg.M = 127 // counts are uint8 and layer 0 holds 2*M
+		cfg.M = 127 
 	}
 	if cfg.EfConstruction < cfg.M {
 		cfg.EfConstruction = cfg.M
@@ -81,14 +77,10 @@ func New(cfg Config, store *vectorstore.Store, dist distance.Func) *Graph {
 	}
 }
 
-// Config returns the build parameters.
 func (g *Graph) Config() Config { return g.cfg }
 
-// Len returns the number of node slots (rows the graph has been grown to).
 func (g *Graph) Len() int { return len(g.levels) }
 
-// Grow makes room for nodes up to row n-1. It must not run concurrently with
-// Insert or searches.
 func (g *Graph) Grow(n int) {
 	old := len(g.levels)
 	if n <= old {
@@ -99,9 +91,7 @@ func (g *Graph) Grow(n int) {
 	g.layer0 = append(g.layer0, make([]uint32, (n-old)*g.m0)...)
 	g.upper = append(g.upper, make([][]uint32, n-old)...)
 	g.countU = append(g.countU, make([][]uint8, n-old)...)
-	// A Mutex must not be copied once used, so a larger lock array is fresh
-	// rather than appended to (Grow never overlaps with Insert). It grows by
-	// at least 25% so small batches do not allocate n mutexes each time.
+	// A Mutex must not be copied once used, so a larger lock array is fresh rather than appended to (Grow never overlaps with Insert). It grows by at least 25% so small batches do not allocate n mutexes each time.
 	if n > len(g.locks) {
 		g.locks = make([]sync.Mutex, max(n, len(g.locks)+len(g.locks)/4))
 	}

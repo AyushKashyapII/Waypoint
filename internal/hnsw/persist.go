@@ -8,9 +8,6 @@ import (
 	"io"
 )
 
-// The graph file is a benchmark convenience (building 1M nodes takes
-// minutes), not database persistence: it stores the graph structure only and
-// must be loaded against the same vectors it was built on.
 
 const fileMagic = "WPHNSW01"
 

@@ -2,21 +2,17 @@ package hnsw
 
 import "github.com/AyushKashyapII/Waypoint/internal/topk"
 
-// Filter reports whether a row may appear in results.
 type Filter interface {
 	Contains(row uint32) bool
 }
 
-// Stats describes the work done by one search.
 type Stats struct {
-	Visited   int // nodes whose distance was computed
+	Visited   int 
 	Truncated bool
 }
 
-// searchCtx holds per-search scratch memory, pooled so searches do not
-// allocate.
 type searchCtx struct {
-	visit []uint16 // visit[r] == gen means r was visited in this search
+	visit []uint16
 	gen   uint16
 	cand  topk.MinQueue
 	res   *topk.Collector
@@ -37,8 +33,6 @@ func (g *Graph) getCtx() *searchCtx {
 	return ctx
 }
 
-// nextGen starts a new visited set in O(1); the array is cleared only when
-// the 16-bit generation counter wraps.
 func (ctx *searchCtx) nextGen() {
 	ctx.gen++
 	if ctx.gen == 0 {
@@ -47,8 +41,6 @@ func (ctx *searchCtx) nextGen() {
 	}
 }
 
-// copyNeighbors copies node's list into the ctx buffer, under the node lock
-// when inserts may be running.
 func (g *Graph) copyNeighbors(ctx *searchCtx, node uint32, layer int, lock bool) []uint32 {
 	if lock {
 		g.locks[node].Lock()
@@ -60,8 +52,6 @@ func (g *Graph) copyNeighbors(ctx *searchCtx, node uint32, layer int, lock bool)
 	return ctx.buf
 }
 
-// greedy walks layer from cur, always moving to a closer neighbour, until no
-// neighbour is closer (search with ef = 1).
 func (g *Graph) greedy(ctx *searchCtx, q []float32, cur topk.Item, layer int, lock bool) topk.Item {
 	for changed := true; changed; {
 		changed = false
@@ -75,16 +65,6 @@ func (g *Graph) greedy(ctx *searchCtx, q []float32, cur topk.Item, layer int, lo
 	return cur
 }
 
-// searchLayer is the paper's SEARCH-LAYER (Algorithm 2): a beam search that
-// keeps the ef closest nodes found (res, a max-heap) and expands candidates
-// (cand, a min-heap) closest first, stopping when the closest unexpanded
-// candidate is farther than the worst kept result.
-//
-// With a filter, traversal still goes through every node (so the search can
-// cross regions where nothing matches), but only matching nodes enter res.
-// When matches are rare, res fills slowly, the stopping bound stays loose,
-// and the search automatically widens. maxVisits > 0 caps the work; Stats
-// then reports Truncated.
 func (g *Graph) searchLayerFiltered(ctx *searchCtx, q []float32, eps []topk.Item, ef, layer int, lock bool, f Filter, maxVisits int) *topk.Collector {
 	ctx.nextGen()
 	ctx.cand.Reset()
@@ -105,7 +85,7 @@ func (g *Graph) searchLayerFiltered(ctx *searchCtx, q []float32, eps []topk.Item
 	for ctx.cand.Len() > 0 {
 		c := ctx.cand.Pop()
 		if c.Dist > res.Worst() {
-			break // res is full and nothing left can improve it
+			break
 		}
 		if maxVisits > 0 && ctx.stats.Visited >= maxVisits {
 			ctx.stats.Truncated = true
@@ -133,10 +113,6 @@ func (g *Graph) searchLayer(ctx *searchCtx, q []float32, eps []topk.Item, ef, la
 	return g.searchLayerFiltered(ctx, q, eps, ef, layer, lock, f, 0)
 }
 
-// Search returns the k nearest nodes to q (closest first) using a candidate
-// list of size max(ef, k). If f is non-nil, only nodes it contains are
-// returned (in-traversal filtering), and maxVisits > 0 caps the number of
-// distance computations.
 func (g *Graph) Search(q []float32, k, ef int, f Filter, maxVisits int) ([]topk.Item, Stats) {
 	g.epMu.RLock()
 	ep, maxLevel, has := g.entry, g.maxLevel, g.hasEntry
