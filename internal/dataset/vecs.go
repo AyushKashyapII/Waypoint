@@ -15,8 +15,6 @@ type value interface {
 	float32 | int32
 }
 
-// readVecsFile opens path and reads it with readVecs, using the file size
-// to allocate the result once.
 func readVecsFile[T value](path string) (data []T, dim int, err error) {
 	f, err := os.Open(path)
 	if err != nil {
@@ -42,8 +40,8 @@ func readVecsFile[T value](path string) (data []T, dim int, err error) {
 // sizeHint is the total input size in bytes, or 0 if unknown. It returns an
 // error if a record is cut short or if records disagree on their dimension.
 func readVecs[T value](r io.Reader, sizeHint int64) (data []T, dim int, err error) {
-	br := bufio.NewReader(r) // many small reads: buffer them
-	var row []T              // reused for every record
+	br := bufio.NewReader(r) 
+	var row []T             
 
 	for n := 0; ; n++ {
 		var d int32
@@ -53,7 +51,6 @@ func readVecs[T value](r io.Reader, sizeHint int64) (data []T, dim int, err erro
 			return data, dim, nil
 		}
 		if err != nil {
-			// io.ErrUnexpectedEOF here means 1-3 bytes of a dimension.
 			return nil, 0, fmt.Errorf("vector %d: reading dimension: %w", n, err)
 		}
 		if d <= 0 {
@@ -64,7 +61,6 @@ func readVecs[T value](r io.Reader, sizeHint int64) (data []T, dim int, err erro
 			dim = int(d)
 			row = make([]T, dim)
 			if sizeHint > 0 {
-				// Each record is 4 bytes of dimension + 4 bytes per value.
 				numVectors := sizeHint / int64(4+4*dim)
 				data = make([]T, 0, numVectors*int64(dim))
 			}
@@ -73,8 +69,6 @@ func readVecs[T value](r io.Reader, sizeHint int64) (data []T, dim int, err erro
 		}
 
 		if err := binary.Read(br, binary.LittleEndian, row); err != nil {
-			// A dimension with no values after it is also a truncated file,
-			// so plain io.EOF is not a clean end here.
 			if errors.Is(err, io.EOF) {
 				err = io.ErrUnexpectedEOF
 			}
