@@ -21,7 +21,7 @@ type Index interface {
 
 	// Search returns the IDs of up to k rows nearest to query among the rows
 	// matching filter, closest first. filter uses the expression syntax in
-	// PROJECT.md section 6; "" means no filter. The index evaluates the filter
+	// README.md ("Filter syntax"); "" means no filter. The index evaluates the filter
 	// itself, so that cost is part of the measured latency.
 	//
 	// Search must be safe for concurrent use.

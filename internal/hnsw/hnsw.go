@@ -24,9 +24,9 @@ import (
 )
 
 type Config struct {
-	M              int  
-	EfConstruction int   
-	Seed           uint64 
+	M              int
+	EfConstruction int
+	Seed           uint64
 }
 
 func DefaultConfig() Config { return Config{M: 16, EfConstruction: 64, Seed: 1} }
@@ -54,7 +54,7 @@ type Graph struct {
 	rngMu sync.Mutex
 	rng   *rand.Rand
 
-	pool sync.Pool 
+	pool sync.Pool
 }
 
 func New(cfg Config, store *vectorstore.Store, dist distance.Func) *Graph {
@@ -62,7 +62,7 @@ func New(cfg Config, store *vectorstore.Store, dist distance.Func) *Graph {
 		cfg.M = 2
 	}
 	if cfg.M > 127 {
-		cfg.M = 127 
+		cfg.M = 127
 	}
 	if cfg.EfConstruction < cfg.M {
 		cfg.EfConstruction = cfg.M
@@ -307,7 +307,8 @@ func (g *Graph) selectHeuristic(cands []topk.Item, m int) []topk.Item {
 }
 
 func sortItems(items []topk.Item) {
-	// insertion sort: lists are at most 2*M+1 long
+	// insertion sort: lists are short (2*M+1 from link, up to 3*M from
+	// setOwnNeighbors), where it beats a general-purpose sort
 	for i := 1; i < len(items); i++ {
 		for j := i; j > 0 && topk.Less(items[j], items[j-1]); j-- {
 			items[j], items[j-1] = items[j-1], items[j]

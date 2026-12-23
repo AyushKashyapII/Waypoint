@@ -7,7 +7,7 @@ type Filter interface {
 }
 
 type Stats struct {
-	Visited   int 
+	Visited   int
 	Truncated bool
 }
 

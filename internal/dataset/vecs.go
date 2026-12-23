@@ -40,8 +40,8 @@ func readVecsFile[T value](path string) (data []T, dim int, err error) {
 // sizeHint is the total input size in bytes, or 0 if unknown. It returns an
 // error if a record is cut short or if records disagree on their dimension.
 func readVecs[T value](r io.Reader, sizeHint int64) (data []T, dim int, err error) {
-	br := bufio.NewReader(r) 
-	var row []T             
+	br := bufio.NewReader(r)
+	var row []T
 
 	for n := 0; ; n++ {
 		var d int32

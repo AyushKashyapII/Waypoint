@@ -8,7 +8,6 @@ import (
 	"io"
 )
 
-
 const fileMagic = "WPHNSW01"
 
 // WriteTo writes the graph structure to w.
