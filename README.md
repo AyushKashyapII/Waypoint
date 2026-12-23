@@ -17,7 +17,7 @@ see [docs/results.md](docs/results.md) for the full tables, each linked to its J
 The same filtered query (one tenant with 90 rows) on pgvector and on Waypoint:
 pgvector's default returns 0 of 10 results, Waypoint returns all 10.
 
-[▶ Watch the demo (38 s)](docs/demo.mp4) · recorded with [bench/demo.sh](bench/demo.sh)
+
 
 ## The problem
 
