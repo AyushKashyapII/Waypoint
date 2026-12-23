@@ -151,7 +151,7 @@ func New(cfg Config) (*Collection, error) {
 		cfg.HNSW.EfConstruction = def.EfConstruction
 	}
 	if cfg.HNSW.EfSearch == 0 {
-		cfg.HNSW.EfSearch = 64
+		cfg.HNSW.EfSearch = 64 // recall 0.944 unfiltered on SIFT1M; see DECISIONS.md "tuning constant"
 	}
 
 	defs := make([]metadata.ColumnDef, len(cfg.Schema))
@@ -173,6 +173,8 @@ func New(cfg Config) (*Collection, error) {
 	if cfg.Index == "hnsw" {
 		c.graph = hnsw.New(hnsw.Config{M: cfg.HNSW.M, EfConstruction: cfg.HNSW.EfConstruction, Seed: 1}, c.store, c.dist)
 	}
+	// 4096: post-filter cap before pre-filter finishes the query (chosen, not
+	// benchmarked; see DECISIONS.md "Where each tuning constant comes from").
 	c.exec = &executor.Executor{Store: c.store, Graph: c.graph, Dist: c.dist, PostFilterMaxEf: 4096}
 	return c, nil
 }

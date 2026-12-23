@@ -43,6 +43,8 @@ func (r *Range) binOf(v float64) int {
 // is the set of live rows (used when Add triggers a rebuild).
 func (r *Range) Add(row uint32, values []float64, live *roaring.Bitmap) {
 	r.pending.Add(row)
+	// Rebuilding sorts every value, so it waits until pending is large
+	// (chosen, not benchmarked; see DECISIONS.md).
 	if p := int(r.pending.GetCardinality()); p > max(4096, r.binned/8) {
 		r.Rebuild(values, live)
 	}

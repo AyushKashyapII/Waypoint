@@ -42,6 +42,8 @@ func (g *Graph) InsertRange(from, to, workers int, progress func(done int)) {
 		}()
 	}
 	wg.Wait()
+	// Repair walks the whole graph, so only batches of at least 10% of it pay
+	// for one (chosen, not benchmarked; see DECISIONS.md).
 	if to-from >= max(1, to/10) {
 		g.Repair()
 	}
