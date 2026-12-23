@@ -12,6 +12,13 @@ all 10 results for 1.2% of queries. pgvector's best configuration we found
 Every number in this file comes from a scripted run saved in [results/](results/);
 see [docs/results.md](docs/results.md) for the full tables, each linked to its JSON.
 
+## Demo
+
+The same filtered query (one tenant with 90 rows) on pgvector and on Waypoint:
+pgvector's default returns 0 of 10 results, Waypoint returns all 10.
+
+[▶ Watch the demo (38 s)](docs/demo.mp4) · recorded with [bench/demo.sh](bench/demo.sh)
+
 ## The problem
 
 A support chatbot stores every customer's documents in one vector table and
@@ -55,7 +62,7 @@ HTTP JSON API ──► filter parser ──► filter tree ──► bitmap ind
 - Distances: L2, inner product, cosine, plain Go unrolled by 4 ([internal/distance](internal/distance)).
 - HNSW: layer 0 stored as one flat array, neighbour-selection heuristic, parallel build with per-node locks and a reachability repair pass, save/load ([internal/hnsw](internal/hnsw)).
 - Metadata: equality bitmaps for ints and strings, binned range index with prefix bitmaps for numbers ([internal/bitmapindex](internal/bitmapindex)).
-- Planner thresholds come from measurements; see [DECISIONS.md](DECISIONS.md).
+- Planner thresholds come from measurements (see the selectivity results below).
 
 ## Results
 
@@ -226,5 +233,3 @@ Known weaknesses in Waypoint:
   planner never picks it.
 - Planner thresholds are tuned on SIFT1M on one machine.
 - Distance kernels are plain Go (no SIMD); brute force is memory-bandwidth bound anyway.
-
-Design decisions and the measurements behind them: [DECISIONS.md](DECISIONS.md).
